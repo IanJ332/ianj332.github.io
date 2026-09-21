@@ -156,6 +156,19 @@ const workExperiences = {
   display: true,
   experience: [
     {
+      role: "Graduate Research Assistant",
+      company: "University of Illinois Urbana-Champaign - Alawini Lab",
+      companylogo: "/assets/images/uiucLOGO.png",
+      location: "Champaign, IL",
+      date: "Aug 2026 - Present",
+      descBullets: [
+        "Built **cross-platform LTI integrations** connecting Canvas course environments with [Illinois Chat](https://chat.illinois.edu/), propagating authenticated user, course, section, and enrollment context into course-specific AI assistants.",
+        "Developed an interaction-data pipeline using **PostgreSQL** for timely student activity capture and **Neo4j-backed knowledge graphs** for concept-level processing and downstream feedback.",
+        "Built **role-aware feedback workflows** that surface personalized conceptual gaps to students while providing instructors with aggregate visibility into concepts where multiple students are struggling.",
+        "Productionized research integrations with **CI/CD, unit testing, integration validation, and edge-case testing** across course deployment workflows."
+      ]
+    },
+    {
       role: "Software Engineer",
       company: "ThePaddock",
       companylogo: "/assets/images/paddockLOGO.png",
@@ -190,19 +203,6 @@ const workExperiences = {
       descBullets: [
         "Led and engineered a **Multi-Agent Debate** framework with role-specialized personas and **dynamic anchoring** to resolve correlated reasoning failures and consensus drift in complex reasoning tasks.",
         "Developed a critic-actor revision pipeline with **3D confidence scoring** (Logic, Confidence, and Reasoning-Question Alignment scores), boosting LLM reasoning accuracy by **40%+**."
-      ]
-    },
-    {
-      role: "Graduate Research Assistant",
-      company: "University of Illinois Urbana-Champaign - Alawini Lab",
-      companylogo: "/assets/images/uiucLOGO.png",
-      location: "Champaign, IL",
-      date: "Aug 2026 - Present",
-      descBullets: [
-        "Built **cross-platform LTI integrations** connecting Canvas course environments with [Illinois Chat](https://chat.illinois.edu/), propagating authenticated user, course, section, and enrollment context into course-specific AI assistants.",
-        "Developed an interaction-data pipeline using **PostgreSQL** for timely student activity capture and **Neo4j-backed knowledge graphs** for concept-level processing and downstream feedback.",
-        "Built **role-aware feedback workflows** that surface personalized conceptual gaps to students while providing instructors with aggregate visibility into concepts where multiple students are struggling.",
-        "Productionized research integrations with **CI/CD, unit testing, integration validation, and edge-case testing** across course deployment workflows."
       ]
     },
     {
