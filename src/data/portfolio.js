@@ -193,6 +193,19 @@ const workExperiences = {
       ]
     },
     {
+      role: "Graduate Research Assistant",
+      company: "University of Illinois Urbana-Champaign - Alawini Lab",
+      companylogo: "/assets/images/uiucLOGO.png",
+      location: "Champaign, IL",
+      date: "Aug 2026 - Present",
+      descBullets: [
+        "Built **cross-platform LTI integrations** connecting Canvas course environments with [Illinois Chat](https://chat.illinois.edu/), propagating authenticated user, course, section, and enrollment context into course-specific AI assistants.",
+        "Developed an interaction-data pipeline using **PostgreSQL** for timely student activity capture and **Neo4j-backed knowledge graphs** for concept-level processing and downstream feedback.",
+        "Built **role-aware feedback workflows** that surface personalized conceptual gaps to students while providing instructors with aggregate visibility into concepts where multiple students are struggling.",
+        "Productionized research integrations with **CI/CD, unit testing, integration validation, and edge-case testing** across course deployment workflows."
+      ]
+    },
+    {
       role: "Co-founder · AI Model Engineer",
       company: "VideoTutor.ai",
       companylogo: "/assets/images/videotutorLOGO.png",
