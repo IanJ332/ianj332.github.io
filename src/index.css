@@ -461,6 +461,15 @@
   }
   .btn-primary:active { transform: translateY(0) scale(0.97); }
 
+  .btn-linkedin {
+    background: #0a66c2;
+    box-shadow: 0 6px 18px -8px #0a66c2;
+  }
+
+  .btn-linkedin:hover {
+    box-shadow: 0 12px 28px -10px #0a66c2;
+  }
+
   .btn-icon {
     display: inline-flex;
     align-items: center;
@@ -665,6 +674,17 @@
                 0 0 0 4px color-mix(in srgb, var(--badge-accent) 10%, transparent);
   }
 
+  .badge-status {
+    padding-left: 0.45rem;
+    border-left: 1px solid color-mix(in srgb, var(--badge-accent) 32%, transparent);
+    font-size: 0.5rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
   /* The detail panel FLOATS. If it stayed in flow, its collapsed row would
      still contribute intrinsic width and the resting chip would balloon to
      the width of its longest sentence. */
@@ -801,6 +821,24 @@
   .tilt-card { transform: none !important; }
   .card-sheen, .status-dot__ping { display: none; }
   .ambient-grid, .cursor-glow { transform: none !important; }
+}
+
+@media (max-width: 767px) {
+  .badge-chip {
+    padding: 0.42rem 0.65rem;
+  }
+
+  .badge-chip .text-code {
+    font-size: 0.58rem;
+  }
+
+  .badge-status {
+    font-size: 0.43rem !important;
+  }
+
+  .badge-detail {
+    display: none;
+  }
 }
 
 /* Devices that cannot blur: fall back to an opaque plate rather than a

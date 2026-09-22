@@ -358,16 +358,14 @@ const HeroSection = () => {
                         </p>
 
                         <div className="flex flex-wrap items-center gap-3">
-                            {greeting.resumeLink && (
-                                <a
-                                    href={greeting.resumeLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn-primary cursor-pointer"
-                                >
-                                    Resume <ExternalLink size={12} />
-                                </a>
-                            )}
+                            <a
+                                href={socialMediaLinks.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-primary btn-linkedin cursor-pointer"
+                            >
+                                LinkedIn <ExternalLink size={12} />
+                            </a>
                             <div className="flex items-center gap-2">
                                 {[
                                     { href: socialMediaLinks.github, icon: Github, label: 'GitHub' },
