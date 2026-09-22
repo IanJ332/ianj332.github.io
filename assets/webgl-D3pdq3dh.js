@@ -1,4 +1,4 @@
-import{r as We,a as MA,g as SA,R as rp}from"./react-CjXtRb-8.js";import{j as ti}from"./motion-6bh6by0c.js";/**
+import{r as We,a as MA,g as SA,R as rp}from"./react-CjXtRb-8.js";import{j as ti}from"./motion-BX5bKd08.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
