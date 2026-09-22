@@ -365,7 +365,7 @@ const HeroSection = () => {
                                 className="btn-primary btn-linkedin cursor-pointer"
                                 aria-label="LinkedIn (opens in a new tab)"
                             >
-                                <span>Linked</span>
+                                <span>LinkedIn</span>
                                 <Linkedin className="btn-linkedin-mark" size={13} aria-hidden="true" />
                                 <ExternalLink size={12} aria-hidden="true" />
                             </a>

@@ -1,5 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import {
+    motion,
+    useMotionTemplate,
+    useMotionValue,
+    useReducedMotion,
+    useScroll,
+    useSpring,
+    useTransform,
+} from 'framer-motion';
 import { Cpu, Brain, FlaskConical } from 'lucide-react';
 import TiltCard from './TiltCard';
 import { AVATAR_HERO_TO_TRAJECTORY_SHIFT } from '../data/avatarMotion';
@@ -227,9 +235,26 @@ const FloatingBadges = ({ currentSection }) => {
         const characterArrival = Math.min(Math.max((frameProgress - 0.58) / 0.42, 0), 1);
         return Math.min(convergence, characterArrival);
     });
+    const maskCenterX = useTransform(
+        characterFrame,
+        (frameProgress) => `${50 + frameProgress * AVATAR_HERO_TO_TRAJECTORY_SHIFT.xVw}%`
+    );
+    const maskCenterY = useTransform(
+        characterFrame,
+        (frameProgress) => `${56 + frameProgress * AVATAR_HERO_TO_TRAJECTORY_SHIFT.yVh}%`
+    );
+    const avatarOcclusionMask = useMotionTemplate`radial-gradient(ellipse 19vw 55vh at ${maskCenterX} ${maskCenterY}, transparent 0%, transparent 76%, rgba(0, 0, 0, 0.16) 88%, black 100%)`;
+    const compactAvatarOcclusionMask =
+        'radial-gradient(ellipse 55vw 53vh at 50% 71%, transparent 0%, transparent 76%, rgba(0, 0, 0, 0.16) 88%, black 100%)';
 
     return (
-        <div className="fixed inset-0 z-30 pointer-events-none">
+        <motion.div
+            className="fixed inset-0 z-30 pointer-events-none"
+            style={{
+                maskImage: isCompact ? compactAvatarOcclusionMask : avatarOcclusionMask,
+                WebkitMaskImage: isCompact ? compactAvatarOcclusionMask : avatarOcclusionMask,
+            }}
+        >
             {badges.map((badge) => (
                 <Badge
                     key={badge.label}
@@ -241,7 +266,7 @@ const FloatingBadges = ({ currentSection }) => {
                     isCompact={isCompact}
                 />
             ))}
-        </div>
+        </motion.div>
     );
 };
 
