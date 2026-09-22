@@ -363,13 +363,15 @@ const HeroSection = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-primary btn-linkedin cursor-pointer"
+                                aria-label="LinkedIn (opens in a new tab)"
                             >
-                                LinkedIn <ExternalLink size={12} />
+                                <span>Linked</span>
+                                <Linkedin className="btn-linkedin-mark" size={13} aria-hidden="true" />
+                                <ExternalLink size={12} aria-hidden="true" />
                             </a>
                             <div className="flex items-center gap-2">
                                 {[
                                     { href: socialMediaLinks.github, icon: Github, label: 'GitHub' },
-                                    { href: socialMediaLinks.linkedin, icon: Linkedin, label: 'LinkedIn' },
                                     { href: `mailto:${contactInfo.email_address}`, icon: Mail, label: 'Email' },
                                 ].map(({ href, icon: Icon, label }) => (
                                     <a

@@ -470,6 +470,13 @@
     box-shadow: 0 12px 28px -10px #0a66c2;
   }
 
+  .btn-linkedin-mark {
+    width: 0.8125rem;
+    height: 0.8125rem;
+    flex-shrink: 0;
+    stroke-width: 2.2;
+  }
+
   .btn-icon {
     display: inline-flex;
     align-items: center;

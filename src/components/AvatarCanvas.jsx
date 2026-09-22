@@ -9,6 +9,7 @@ import {
 } from '@react-three/postprocessing';
 import { BlendFunction, ToneMappingMode } from 'postprocessing';
 import * as THREE from 'three';
+import { AVATAR_HERO_FRAMES } from '../data/avatarMotion';
 
 /* ═══════════════════════════════════════════════════════════════════════
    GLB INSPECTION RESULT  (public/models/avatar.glb)
@@ -84,11 +85,11 @@ const CAM_FOV = 32;
    ────────────────────────────────────────────────────────────────────── */
 const SECTION_POSES = {
     about: {
-        fill: 0.90, topMargin: 0.13, x: 0.00, rotY: 0.00, opacity: 1.0,
+        ...AVATAR_HERO_FRAMES.about, rotY: 0.00, opacity: 1.0,
         rim: '#8b93ff', rimAmount: 0.55, tint: '#ffffff', tintAmount: 0.00,
     },
     trajectory: {
-        fill: 0.84, topMargin: 0.19, x: 0.54, rotY: -0.28, opacity: 1.0,
+        ...AVATAR_HERO_FRAMES.trajectory, rotY: -0.28, opacity: 1.0,
         rim: '#fbbf24', rimAmount: 0.50, tint: '#ffe3b0', tintAmount: 0.10,
     },
     expertise: {

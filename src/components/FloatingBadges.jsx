@@ -1,7 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Cpu, Brain, FlaskConical } from 'lucide-react';
 import TiltCard from './TiltCard';
+import { AVATAR_HERO_TO_TRAJECTORY_SHIFT } from '../data/avatarMotion';
+
+const ORBIT_STOPS = [0, 0.38, 0.73, 1];
+
+const interpolateStops = (values, progress) => {
+    if (progress <= ORBIT_STOPS[0]) return values[0];
+
+    for (let i = 1; i < ORBIT_STOPS.length; i += 1) {
+        if (progress <= ORBIT_STOPS[i]) {
+            const segmentProgress =
+                (progress - ORBIT_STOPS[i - 1]) / (ORBIT_STOPS[i] - ORBIT_STOPS[i - 1]);
+            return values[i - 1] + (values[i] - values[i - 1]) * segmentProgress;
+        }
+    }
+
+    return values[values.length - 1];
+};
 
 /* Positioned in the outer thirds only — the hero avatar occupies roughly the
    middle third of the viewport, so badges never land on the face. */
@@ -16,10 +33,10 @@ const badges = [
         mobilePosition: { top: '14%', left: '1rem' },
         delay: 0,
         trajectory: {
-            x: ['0vw', '11vw', '25vw', '37vw'],
-            y: ['0vh', '-4vh', '6vh', '21vh'],
+            x: [0, 11, 27, 38],
+            y: [0, -4, 4, 13],
             rotate: [0, -2.5, 1.5, 3],
-            fade: [0, 0.6, 0.84, 1],
+            fade: [0, 0.68, 0.92, 1],
         },
     },
     {
@@ -33,10 +50,10 @@ const badges = [
         delay: 0.28,
         alignRight: true,
         trajectory: {
-            x: ['0vw', '-8vw', '-22vw', '-34vw'],
-            y: ['0vh', '7vh', '17vh', '14vh'],
+            x: [0, -8, -24, -31],
+            y: [0, 7, 16, 30],
             rotate: [0, 2, -1, -3],
-            fade: [0, 0.54, 0.8, 0.97],
+            fade: [0, 0.62, 0.9, 1],
         },
         // Opens upward so its popover can never reach down into the
         // terminal identity panel on short viewports.
@@ -54,38 +71,56 @@ const badges = [
         mobilePosition: { top: '30%', left: '1.5rem' },
         delay: 0.56,
         trajectory: {
-            x: ['0vw', '15vw', '31vw', '36vw'],
-            y: ['0vh', '9vh', '13vh', '6vh'],
+            x: [0, 15, 28, 32],
+            y: [0, 9, 14, 24],
             rotate: [0, 2.5, -2, 2],
-            fade: [0, 0.63, 0.86, 1],
+            fade: [0, 0.72, 0.94, 1],
         },
         // Opens upward so its popover can never cover the hero bio panel.
         openUp: true,
     },
 ];
 
-const Badge = ({ badge, progress, reducedMotion, isNarrow }) => {
+const Badge = ({ badge, progress, characterFrame, occlusionProgress, reducedMotion, isCompact }) => {
     const Icon = badge.icon;
-    const orbitX = useTransform(progress, [0, 0.38, 0.73, 1], badge.trajectory.x);
-    const orbitY = useTransform(progress, [0, 0.38, 0.73, 1], badge.trajectory.y);
+    const orbitX = useTransform([progress, characterFrame], ([orbitProgress, frameProgress]) => {
+        const orbitOffset = interpolateStops(badge.trajectory.x, orbitProgress);
+        const characterOffset = frameProgress * AVATAR_HERO_TO_TRAJECTORY_SHIFT.xVw;
+        return `${orbitOffset + characterOffset}vw`;
+    });
+    const orbitY = useTransform([progress, characterFrame], ([orbitProgress, frameProgress]) => {
+        const orbitOffset = interpolateStops(badge.trajectory.y, orbitProgress);
+        const characterOffset = frameProgress * AVATAR_HERO_TO_TRAJECTORY_SHIFT.yVh;
+        return `${orbitOffset + characterOffset}vh`;
+    });
     const orbitRotate = useTransform(progress, [0, 0.38, 0.73, 1], badge.trajectory.rotate);
-    const orbitScale = useTransform(progress, [0, 0.56, 0.82, 1], [1, 1.025, 0.78, 0.46]);
-    const orbitOpacity = useTransform(progress, badge.trajectory.fade, [1, 1, 0.48, 0]);
+    const orbitScale = useTransform(occlusionProgress, [0, 0.62, 1], [1, 1, 0.72]);
+    const orbitOpacity = useTransform(occlusionProgress, badge.trajectory.fade, [1, 1, 0.38, 0]);
     const reducedOpacity = useTransform(progress, [0, 0.82, 1], [1, 1, 0]);
     const narrowY = useTransform(progress, [0, 1], ['0vh', '-6vh']);
-    const pointerEvents = useTransform(progress, [0, 0.9, 0.901, 1], ['auto', 'auto', 'none', 'none']);
+    const orbitPointerEvents = useTransform(
+        occlusionProgress,
+        [0, 0.82, 0.821, 1],
+        ['auto', 'auto', 'none', 'none']
+    );
+    const compactPointerEvents = useTransform(
+        progress,
+        [0, 0.9, 0.901, 1],
+        ['auto', 'auto', 'none', 'none']
+    );
 
-    const x = reducedMotion || isNarrow ? 0 : orbitX;
-    const y = reducedMotion ? 0 : isNarrow ? narrowY : orbitY;
-    const rotate = reducedMotion || isNarrow ? 0 : orbitRotate;
-    const scale = reducedMotion || isNarrow ? 1 : orbitScale;
-    const opacity = reducedMotion ? reducedOpacity : orbitOpacity;
+    const x = reducedMotion || isCompact ? 0 : orbitX;
+    const y = reducedMotion ? 0 : isCompact ? narrowY : orbitY;
+    const rotate = reducedMotion || isCompact ? 0 : orbitRotate;
+    const scale = reducedMotion || isCompact ? 1 : orbitScale;
+    const opacity = reducedMotion || isCompact ? reducedOpacity : orbitOpacity;
+    const pointerEvents = reducedMotion || isCompact ? compactPointerEvents : orbitPointerEvents;
 
     return (
         <motion.div
             className="badge-wrap absolute pointer-events-auto"
             style={{
-                ...(isNarrow ? badge.mobilePosition : badge.position),
+                ...(isCompact ? badge.mobilePosition : badge.position),
                 x,
                 y,
                 rotate,
@@ -151,20 +186,26 @@ const Badge = ({ badge, progress, reducedMotion, isNarrow }) => {
 /* z-30 sits ABOVE <main> (z-10) and below the nav pill (z-40). The badges
    converge on the avatar as the hero exits; scale + opacity create the depth
    cue without touching the WebGL scene or adding a visible orbit path. */
-const FloatingBadges = () => {
+const FloatingBadges = ({ currentSection }) => {
     const { scrollY } = useScroll();
     const reducedMotion = useReducedMotion();
     const orbitEnd = useRef(typeof window === 'undefined' ? 800 : window.innerHeight * 0.88);
-    const [isNarrow, setIsNarrow] = useState(
-        typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+    const [isCompact, setIsCompact] = useState(
+        typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
     );
+    const characterFrameTarget = useMotionValue(currentSection === 'about' ? 0 : 1);
+    const characterFrame = useSpring(characterFrameTarget, { stiffness: 34, damping: 7.4, mass: 1 });
 
     useEffect(() => {
-        const media = window.matchMedia('(max-width: 767px)');
+        characterFrameTarget.set(currentSection === 'about' ? 0 : 1);
+    }, [characterFrameTarget, currentSection]);
+
+    useEffect(() => {
+        const media = window.matchMedia('(max-width: 1023px)');
         const measure = () => {
             const experienceTop = document.getElementById('trajectory')?.offsetTop || window.innerHeight;
             orbitEnd.current = Math.max(experienceTop - window.innerHeight * 0.1, 1);
-            setIsNarrow(media.matches);
+            setIsCompact(media.matches);
         };
 
         measure();
@@ -181,6 +222,11 @@ const FloatingBadges = () => {
         Math.min(Math.max(latest / orbitEnd.current, 0), 1)
     );
     const progress = useSpring(rawProgress, { stiffness: 140, damping: 34, mass: 0.42 });
+    const occlusionProgress = useTransform([progress, characterFrame], ([orbitProgress, frameProgress]) => {
+        const convergence = Math.min(Math.max((orbitProgress - 0.78) / 0.22, 0), 1);
+        const characterArrival = Math.min(Math.max((frameProgress - 0.58) / 0.42, 0), 1);
+        return Math.min(convergence, characterArrival);
+    });
 
     return (
         <div className="fixed inset-0 z-30 pointer-events-none">
@@ -189,8 +235,10 @@ const FloatingBadges = () => {
                     key={badge.label}
                     badge={badge}
                     progress={progress}
+                    characterFrame={characterFrame}
+                    occlusionProgress={occlusionProgress}
                     reducedMotion={reducedMotion}
-                    isNarrow={isNarrow}
+                    isCompact={isCompact}
                 />
             ))}
         </div>
