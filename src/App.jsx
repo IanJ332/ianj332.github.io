@@ -109,33 +109,17 @@ const useScrollSection = () => {
     const scrollProgress = useRef(0);
 
     useEffect(() => {
-        const observers = [];
-        const ratios = new Map();
-
-        const pickBest = () => {
-            let best = null;
-            let bestRatio = 0;
-            ratios.forEach((ratio, id) => {
-                if (ratio > bestRatio) {
-                    bestRatio = ratio;
-                    best = id;
-                }
-            });
-            if (best && bestRatio > 0.12) setCurrentSection(best);
-        };
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const active = entries.find((entry) => entry.isIntersecting);
+                if (active) setCurrentSection(active.target.id);
+            },
+            { threshold: 0, rootMargin: '-40% 0px -59% 0px' }
+        );
 
         SECTION_IDS.forEach((id) => {
             const el = document.getElementById(id);
-            if (!el) return;
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => ratios.set(id, entry.intersectionRatio));
-                    pickBest();
-                },
-                { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1], rootMargin: '-15% 0px -25% 0px' }
-            );
-            observer.observe(el);
-            observers.push(observer);
+            if (el) observer.observe(el);
         });
 
         const handleScroll = () => {
@@ -145,7 +129,7 @@ const useScrollSection = () => {
         window.addEventListener('scroll', handleScroll, { passive: true });
 
         return () => {
-            observers.forEach((o) => o.disconnect());
+            observer.disconnect();
             window.removeEventListener('scroll', handleScroll);
         };
     }, []);

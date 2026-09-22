@@ -624,7 +624,7 @@ const AvatarModel = ({ pointer, scrollVelocity, currentSection, reducedMotion })
         const t = state.clock.elapsedTime;
         const camera = state.camera;
 
-        const isMobile = state.size.width < 768;
+        const isMobile = state.size.width < 1024;
         const poses = isMobile ? MOBILE_POSES : SECTION_POSES;
         const pose = poses[currentSection] || poses.about;
 
