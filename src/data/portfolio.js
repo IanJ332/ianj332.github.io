@@ -15,9 +15,9 @@ const illustration = {
 const greeting = {
   username: "Ian Jiang",
   fullLegalName: "Jisheng Jiang",
-  title: "Full-Stack Software Engineer & ML Researcher",
+  title: "Software Engineer",
   subTitle: emoji(
-    "I’m a Full-Stack Software Engineer specializing in AI agent infrastructure, LLM retrieval pipelines, and high-concurrency cloud architecture. With deep expertise across Python, Java, TypeScript, and modern AI frameworks, I build scalable systems with rigorous safety guardrails."
+    "Building **data-intensive backend systems, distributed services, and production AI infrastructure** with an emphasis on performance, reliability, and end-to-end product ownership."
   ),
   resumeLink: "https://drive.google.com/file/d/1LWvYgkYbMujArbqPk4KPg-zBK91V5-uk/view?usp=sharing",
   displayGreeting: true
@@ -37,52 +37,77 @@ const socialMediaLinks = {
 const skillsSection = {
   title: "Technical Skills",
   subTitle: "ENGINEERING PROFICIENCY & ARCHITECTURAL STACK",
-  introText: "Production-grade experience across AI Infrastructure, Scalable Microservices, Cloud Orchestration, and Modern High-Performance Web Applications.",
+  introText: "",
   softwareSkills: [
     {
-      category: "AI Systems & Infrastructure",
-      description: "Agent Orchestration, Retrieval Pipelines & Inference Optimization",
+      category: "Backend & Distributed Systems",
       skills: [
-        { name: "Agentic AI & Guardrails", level: "Expert" },
-        { name: "LLM Routing & Context Management", level: "Advanced" },
-        { name: "RAG & Vector Search (Milvus, FAISS)", level: "Advanced" },
-        { name: "Multi-Agent Debate & 3D Scoring", level: "Research" },
-        { name: "FastAPI / WebSocket Streaming", level: "Expert" },
-        { name: "PyTorch & Int8 Quantization", level: "Advanced" }
+        { name: "Java" },
+        { name: "Spring Boot" },
+        { name: "Python" },
+        { name: "FastAPI" },
+        { name: "GraphQL" },
+        { name: "REST APIs" },
+        { name: "PostgreSQL / PL/pgSQL" },
+        { name: "Redis" },
+        { name: "Cassandra" },
+        { name: "Supabase" },
+        { name: "Composite Keyset Pagination" },
+        { name: "Concurrency Control" },
+        { name: "Caching" },
+        { name: "Query Optimization" }
       ]
     },
     {
-      category: "Backend & Cloud Architecture",
-      description: "Distributed Systems, Microservices & Containerization",
+      category: "ML & AI Infrastructure",
       skills: [
-        { name: "Java & Spring Boot", level: "Expert" },
-        { name: "Python (AsyncIO / Databricks)", level: "Expert" },
-        { name: "TypeScript & Node.js", level: "Advanced" },
-        { name: "GraphQL & RESTful APIs", level: "Expert" },
-        { name: "AWS EKS (Kubernetes) & GCP", level: "Advanced" },
-        { name: "CI/CD (Jenkins, Docker)", level: "Advanced" }
+        { name: "PyTorch" },
+        { name: "ONNX Runtime" },
+        { name: "Transformers" },
+        { name: "RAG" },
+        { name: "Milvus" },
+        { name: "FAISS" },
+        { name: "NVIDIA Triton" },
+        { name: "HAProxy" },
+        { name: "Model Routing" },
+        { name: "Persistent Context" },
+        { name: "Multi-Agent Systems" },
+        { name: "Multimodal Inference" }
       ]
     },
     {
-      category: "Data Engineering & Storage",
-      description: "Relational, NoSQL Databases & High-Concurrency Caching",
+      category: "Full Stack & Product",
       skills: [
-        { name: "PostgreSQL & MySQL", level: "Expert" },
-        { name: "Redis Caching & Latency Optimization", level: "Advanced" },
-        { name: "Supabase & Realtime DB", level: "Advanced" },
-        { name: "ETL Pipelines & Data Sync", level: "Advanced" },
-        { name: "Pessimistic Locking & ACID Correctness", level: "Expert" }
+        { name: "TypeScript / JavaScript" },
+        { name: "React" },
+        { name: "Flutter" },
+        { name: "Dart" },
+        { name: "Kotlin" },
+        { name: "WebSockets" },
+        { name: "Node.js" },
+        { name: "Android MVVM" },
+        { name: "API Integration" },
+        { name: "Product Instrumentation" }
       ]
     },
     {
-      category: "Frontend & Interactive 3D",
-      description: "Modern Responsive Web Applications & WebGL Integration",
+      category: "Cloud, Data & Reliability",
       skills: [
-        { name: "React 18 & Next.js", level: "Expert" },
-        { name: "Three.js / WebGL / R3F", level: "Advanced" },
-        { name: "TailwindCSS & Glassmorphic UI", level: "Expert" },
-        { name: "Framer Motion & Micro-animations", level: "Advanced" },
-        { name: "Vite & Modern Build Tooling", level: "Expert" }
+        { name: "AWS EKS" },
+        { name: "Kubernetes" },
+        { name: "Docker" },
+        { name: "GCP" },
+        { name: "Jenkins" },
+        { name: "GitHub Actions" },
+        { name: "CI/CD" },
+        { name: "PostgreSQL RLS" },
+        { name: "Neo4j" },
+        { name: "MongoDB" },
+        { name: "BigQuery" },
+        { name: "Databricks" },
+        { name: "E2E Testing" },
+        { name: "Concurrency Testing" },
+        { name: "Stress Testing" }
       ]
     }
   ],
@@ -111,21 +136,22 @@ const educationInfo = {
       duration: "Expected Graduation: Dec 2026",
       location: "Urbana-Champaign, IL",
       descBullets: [
-        "GPA: 3.6 / 4.0",
-        "Member, AI Alignment Illinois & UIUC AI Alignment Lab",
-        "Focus on Multi-Agent Debate, Reasoning Reliability & AI Guardrails"
+        "**GPA: 3.8 / 4.0**",
+        "Researcher, AI Alignment Lab @ Illinois",
+        "Graduate Research Assistant, Alawini Lab @ Illinois",
+        "Research interests spanning distributed systems, AI infrastructure, multi-agent reasoning, and AI-assisted education"
       ]
     },
     {
       schoolName: "San José State University",
       logo: "/assets/images/sjsuLOGO.png",
       subHeader: "B.S. in Computer Science",
-      duration: "August 2021 - June 2025",
+      duration: "2021 – 2025",
       location: "San Jose, CA",
       descBullets: [
-        "GPA: 3.7 / 4.0",
-        "Dean's Scholar & Cum Laude Honors",
-        "Specialization in Software Engineering & Machine Learning Systems"
+        "**GPA: 3.7 / 4.0**",
+        "Cum Laude",
+        "Dean's Scholar, Computer Science Department"
       ]
     }
   ]
@@ -156,101 +182,110 @@ const workExperiences = {
   display: true,
   experience: [
     {
-      role: "Graduate Research Assistant",
-      company: "University of Illinois Urbana-Champaign - Alawini Lab",
-      companylogo: "/assets/images/uiucLOGO.png",
-      location: "Champaign, IL",
-      date: "Aug 2026 - Present",
-      descBullets: [
-        "Built **cross-platform LTI integrations** connecting Canvas course environments with [Illinois Chat](https://chat.illinois.edu/), propagating authenticated user, course, section, and enrollment context into course-specific AI assistants.",
-        "Developed an interaction-data pipeline using **PostgreSQL** for timely student activity capture and **Neo4j-backed knowledge graphs** for concept-level processing and downstream feedback.",
-        "Built **role-aware feedback workflows** that surface personalized conceptual gaps to students while providing instructors with aggregate visibility into concepts where multiple students are struggling.",
-        "Productionized research integrations with **CI/CD, unit testing, integration validation, and edge-case testing** across course deployment workflows."
-      ]
-    },
-    {
-      role: "Software Engineer",
-      company: "ThePaddock",
+      role: "Software Engineer Intern",
+      company: "The Paddock",
       companylogo: "/assets/images/paddockLOGO.png",
-      location: "Santa Clara, CA",
-      date: "May 2026 - Present",
+      location: "San Jose, CA",
+      date: "May 2026 – Present",
       url: "https://apps.apple.com/us/app/thepaddock/id6757203697",
       descBullets: [
-        "**Built a database-first social graph serving layer** across PostgreSQL, Supabase, and Flutter, using composite keyset pagination, database-side mutual-follow ranking, and partial indexes to keep infinite scroll stable under concurrent graph mutations.",
-        "**Reduced follower and following payloads by 99.7%** by replacing client-side list hydration with metadata-only exact-count queries.",
-        "**Evolved the vehicle domain from car-only to multi-vehicle support**, extending ingestion and merge pipelines for motorcycles while resolving schema, dependency, and UI integration constraints across the app."
+        "**Owned an end-to-end multi-vehicle platform expansion** across backward-compatible PostgreSQL schema evolution, motorcycle-specific NHTSA ingestion, type-aware backend/RPC paths, leaderboard logic, TypeScript integrations, and Flutter product workflows.",
+        "**Reduced average leaderboard RPC latency from ~2.1 s to 6–11 ms** across ~2,100 functional, concurrency, and stress tests through denormalization, index-backed query pruning, and data-path redesign.",
+        "Engineered **concurrency-safe social-graph pagination** across Flutter/Dart and PostgreSQL/PL/pgSQL RPCs using composite keyset cursors, CTEs, partial indexes, and deterministic relationship ordering to prevent duplicate or skipped records during concurrent mutations.",
+        "Re-architected follower/following metrics from client-side row materialization to **database-side exact aggregation**, reducing network egress by **99.7%** while validating authorization, state isolation, and data integrity through RLS-aware multi-user integration testing."
       ]
     },
     {
-      role: "Agentic AI Infrastructure Engineer",
-      company: "Agentic Awesome Skills",
-      companylogo: "/assets/images/me.png",
-      location: "Remote · Open Source",
-      date: "2025 - Present",
-      url: "https://github.com/sickn33/agentic-awesome-skills",
-      descBullets: [
-        "Spearheaded backend harness architecture for **AWS/GCP + NoSQL** skill modules, standardizing cross-regional backend topologies for autonomous agent execution.",
-        "Engineered a **Hazard-Tagging (Risk Classification)** risk isolation system via automated skill testing, safeguarding database integrity against unverified AI code executions."
-      ]
-    },
-    {
-      role: "Machine Learning Researcher",
-      company: "UIUC AI Alignment Lab",
+      role: "Graduate Research Assistant",
+      company: "University of Illinois Urbana-Champaign — Alawini Lab",
       companylogo: "/assets/images/uiucLOGO.png",
-      location: "Urbana-Champaign, IL",
-      date: "Since Jan 2026",
-      url: "https://aialignmentillinois.org/",
+      location: "Champaign, IL",
+      date: "Aug 2026 – Present",
       descBullets: [
-        "Led and engineered a **Multi-Agent Debate** framework with role-specialized personas and **dynamic anchoring** to resolve correlated reasoning failures and consensus drift in complex reasoning tasks.",
-        "Developed a critic-actor revision pipeline with **3D confidence scoring** (Logic, Confidence, and Reasoning-Question Alignment scores), boosting LLM reasoning accuracy by **40%+**."
+        "**Productionized InstructKG-backed educational AI systems** across Canvas, PairLearn, and [Illinois Chat](https://chat.illinois.edu/), integrating research artifacts into real course environments without modifying or claiming ownership of the upstream InstructKG research pipeline.",
+        "Built **cross-platform LTI integrations** that propagate authenticated user, course, section, and enrollment context into course-specific AI assistants and route students into the appropriate learning environment.",
+        "Developed a dual-store feedback architecture using **PostgreSQL** for interaction capture and **Neo4j-backed knowledge graphs** for concept-level processing, supporting personalized student feedback and instructor-facing conceptual-gap analytics.",
+        "Owned engineering support for the deployment layer through **CI/CD, unit testing, integration validation, and edge/corner-case testing**."
       ]
     },
     {
-      role: "Co-founder · AI Model Engineer",
+      role: "Co-founder / Software & AI Infrastructure Engineer",
       company: "VideoTutor.ai",
       companylogo: "/assets/images/videotutorLOGO.png",
       location: "San Jose, CA",
-      date: "Nov 2024 - Oct 2025",
+      date: "Jan 2024 – Oct 2025",
       url: "https://videotutor.io/en",
       descBullets: [
-        "Deployed a **LangChain** routing classifier to dispatch requests by query complexity, reducing model API expenditure by **30%**.",
-        "Designed a **Databricks + FAISS** distillation pipeline and shared-context **RAG** flow for **30K+ users**, dynamically mitigating retrieval bias and drastically reducing latency."
+        "Built production **stateful LLM infrastructure** using Milvus/FAISS retrieval, persistent context, model/query routing, and token-aware orchestration for a product that reached **30K+ global DAU** by approximately Aug 2025.",
+        "Reduced model/API costs by **30%** through query routing and context reuse across the shared CollegeBot → VideoTutor backend infrastructure.",
+        "Designed retrieval and context-management workflows that controlled context growth and semantic drift, with **Databricks-to-FAISS index refreshes scheduled during lower-traffic periods**.",
+        "Continued core infrastructure work through Aug 2025 before transitioning primarily into founder/handoff responsibilities through Oct 2025."
       ]
     },
     {
-      role: "LLM Infrastructure Engineer",
+      role: "Co-founder / Software & AI Infrastructure Engineer",
       company: "CollegeBot.ai",
       companylogo: "/assets/images/collegebotLOGO.avif",
       location: "San Jose, CA",
-      date: "Jan 2024 - Oct 2024",
+      date: "Jan 2024 – Aug 2024",
       url: "https://collegebot.ai/",
       descBullets: [
-        "Built the LLM infrastructure for a **Kimi.ai-sponsored** admissions assistant, owning retrieval, memory, and orchestration across the agent stack.",
-        "Developed a **Milvus-backed stateful memory engine** for persona-specific context across long-form agent interactions, eliminating semantic drift.",
-        "Optimized task decomposition, function calling, and multi-step orchestration flows to guarantee reliable agent execution."
+        "Built Python-based AI backend infrastructure for a **Kimi.ai-supported education product reaching 10K+ DAU**, spanning Milvus vector retrieval, persistent persona memory, task decomposition, function calling, and token-aware context management.",
+        "Reduced observed end-to-end product latency from approximately **3–5 seconds to just over 1 second** by eliminating unnecessary retrieval/cache work and moving automatic telemetry collection off the blocking user-response path.",
+        "Developed **non-blocking application instrumentation** that preserved backend telemetry while preventing logging and analytics work from delaying user-visible output.",
+        "Built retrieval and orchestration foundations later carried forward into the VideoTutor product line."
       ]
     },
     {
       role: "Software Engineer Intern",
-      company: "TRIPALINK",
+      company: "Tripalink",
       companylogo: "/assets/images/Tripalink.png",
       location: "Los Angeles, CA",
-      date: "Jun 2023 - Aug 2023",
+      date: "Jun 2023 – Aug 2023",
       descBullets: [
-        "Architected **Java / Spring Boot** microservices and **GraphQL / REST APIs** on **AWS EKS (Kubernetes)**, accelerating tenant-analysis workflows by **80%**.",
-        "Optimized query performance with **Redis** and **PostgreSQL** indexing, reducing data-access latency by **25%**.",
-        "Maintained **CI/CD** pipelines with **Jenkins, Maven, and Postman**, cutting manual deployment overhead by **80%**."
+        "**Designed and shipped a GraphQL rental-funnel instrumentation feature** inside an existing Java/Spring Boot microservice environment on AWS EKS/Kubernetes, persisting stage-level application events in PostgreSQL and reducing Data Science analysis turnaround by **~80%**.",
+        "Owned delivery from Data Science requirements and implementation planning through GraphQL schema/resolvers, service and persistence logic, frontend API-contract integration, testing, and production rollout.",
+        "Wrote **Python migration/backfill scripts** to move historically manual records into the new automated data-collection workflow.",
+        "Optimized backend analytics retrieval paths through **Redis caching and PostgreSQL indexing**, improving team-measured retrieval performance by **25%**; validated releases using Jenkins CI/CD, Maven, Postman E2E/regression testing, and multi-day stress testing."
       ]
     },
     {
-      role: "Volunteer Software Engineer",
+      role: "Researcher",
+      company: "AI Alignment Lab @ Illinois",
+      companylogo: "/assets/images/uiucLOGO.png",
+      location: "Urbana-Champaign, IL",
+      date: "Jan 2026 – Present",
+      url: "https://aialignmentillinois.org/",
+      descBullets: [
+        "Continued research on **majority-error failure modes in Multi-Agent Debate**, where multiple agents can converge on the same incorrect reasoning and defeat simple majority voting.",
+        "Led a small research group exploring **role-specialized agents, critic-guided debate, confidence-aware scoring, and iterative revision** for more reliable multi-agent reasoning.",
+        "Extended earlier work on a targeted **225-question GSM8K majority-error benchmark**, improving targeted reasoning accuracy by **>40%** with critic-guided revision and confidence-aware orchestration."
+      ]
+    },
+    {
+      role: "Core Open-Source Contributor",
+      company: "Agentic Awesome Skills",
+      companylogo: "/assets/images/me.png",
+      location: "Remote · Open Source",
+      date: "Jun 2025 – Present",
+      url: "https://github.com/sickn33/agentic-awesome-skills",
+      descBullets: [
+        "Built **Node.js, TypeScript, and Python developer tooling** for reusable AI-coding-assistant skills, including selective installation, metadata/catalog validation, and contributor workflows.",
+        "Automated previously manual contributor-validation work through **quality/duplication checks, risk/hazard tagging, and GitHub Actions-based validation workflows**.",
+        "Contributed backend-domain guidance covering **Cassandra/DynamoDB access patterns, partitioning, hot-partition concerns, single-table design, and denormalization**.",
+        "Participated in early core-contributor design work while preserving the distinction between personally implemented tooling and the maintainer-owned final repository release/deployment process."
+      ]
+    },
+    {
+      role: "Software Engineer / Frontend Volunteer",
       company: "The Rabbit Haven",
       companylogo: "/assets/images/therabbithavenLOGO.png",
-      location: "San Jose, CA",
-      date: "Nov 2022 - May 2023",
+      location: "Santa Cruz, CA",
+      date: "Nov 2022 – May 2025",
       descBullets: [
-        "Rebuilt the **React** shelter portal and digitized adoption workflows, automating Python **ETL** synchronization into **MySQL** and saving ~**35 minutes** per task.",
-        "Implemented Pessimistic Locking to guarantee transactional **ACID** correctness under concurrent shelter traffic."
+        "Built and maintained **React.js responsive frontend workflows** for a nonprofit rabbit-adoption organization.",
+        "Modernized adoption workflows through digital forms and frontend improvements that reduced manual administrative friction and improved maintainability.",
+        "Contributed long-term product/frontend engineering support for volunteer-facing and adoption-related web experiences."
       ]
     }
   ]
@@ -265,7 +300,7 @@ const workExperiences = {
 //     subtitle: "Domain · Affiliation · Mon YYYY - Mon YYYY", // line under title;
 //                                          // the only place dates are shown here
 //     featuredSummary: "One paragraph. **Bold** the architecture and the result.",
-//     descBullets: [ ... ],                // stored for reference; not rendered
+//     descBullets: [ ... ],                // rendered beneath the summary
 //     stack: ["Tag", "Tag"],               // rendered as chips
 //     footerLink: [{ name: "View GitHub Repo", url: "https://..." }] // optional
 //   }
@@ -274,7 +309,7 @@ const workExperiences = {
 //   {
 //     projectName: "Name",
 //     image: "/assets/images/xLOGO.png",   // not rendered today; kept for parity
-//     description: "Two or three sentences. Plain text — ** is NOT parsed here.",
+//     description: "Two or three sentences. **Bold** emphasis is supported.",
 //     stack: ["Primary tag first"],        // only stack[0] is displayed
 //     footerLink: [{ name: "View GitHub Repo", url: "https://..." }]
 //   }
@@ -286,33 +321,16 @@ const bigProjects = {
   subtitle: "SOFTWARE ENGINEERING & AI RESEARCH",
   featuredProjects: [
     {
-      projectName: "Agentic Awesome Skills",
-      image: "/assets/images/me.png",
-      subtitle: "Core Contributor · Open Source",
-      featuredSummary: "A production-grade **Agentic Skill Harness** and risk-governance standard powering autonomous coding agents.",
-      descBullets: [
-        "Architected standardized skill interfaces for **AWS, GCP, and NoSQL** agent execution environments.",
-        "Engineered an automated **Hazard-Tagging (Risk Classification)** system to prevent unverified code mutations."
-      ],
-      stack: ["Agentic AI", "Open Source", "Security Harness", "TypeScript"],
-      footerLink: [
-        {
-          name: "View GitHub Repo (44.0k+ ⭐)",
-          url: "https://github.com/sickn33/agentic-awesome-skills"
-        }
-      ]
-    },
-    {
-      projectName: "GrayPulse: Control-Plane Mitigation for Fail-Slow Inference",
+      projectName: "GrayPulse: Robust Control-Plane Mitigation of Gray Failures in Distributed Inference",
       image: "/assets/images/uiucLOGO.png",
-      subtitle: "Distributed Inference Reliability · AI Alignment Illinois",
-      featuredSummary: "A **trace-driven control-plane framework** that detects fail-slow inference backends as **sustained latency and queue-distribution drift**. GrayPulse separates tensor-preserving forwarding from **median/MAD-based backend control** and uses HAProxy draining to preserve the success rate while bounding **P99 latency** on a **12-backend Triton cluster**.",
+      subtitle: "First Author · Working Paper · Jan 2026 – Present",
+      featuredSummary: "Built a **distributed inference reliability testbed** using NVIDIA Triton and HAProxy to study gray failures—partial backend degradation that contaminates latency and goodput while nodes remain reachable.",
       descBullets: [
-        "Separated data plane from control plane: an **aiohttp byte-stream gateway** forwards Triton tensor payloads untouched while a passive telemetry daemon drives **HAProxy runtime drain** decisions.",
-        "Built a **robust median/MAD z-score detector** with a three-tick sustained-evidence gate, isolating persistent latency and queue-depth outliers without absolute SLO thresholds.",
-        "Benchmarked a **12-backend Triton pool** on a 20-node cluster under scripted CPU/memory fault injection, holding **P99 at ~168 ms** where Peak-EWMA routing reached ~4.8 s and Round Robin ~11.8 s, at **100% success rate**."
+        "Implemented controlled fault injection, request-level telemetry, backend assignment tracking, and **P50/P95/P99, success-rate, and goodput analysis** across distributed inference workloads.",
+        "Reproduced a verified **167.687 ms P99 over 268,320 successful MobileBERT/SST-2 requests**, matching the working paper's 167.69 ms reference value through deterministic telemetry processing.",
+        "Built reproducibility infrastructure around raw/derived artifact classification, provenance cleanup, checksums, deterministic reproduction scripts, and metric-definition validation."
       ],
-      stack: ["Distributed Systems", "Triton", "HAProxy", "Python", "Chaos Engineering"],
+      stack: ["Distributed Systems", "NVIDIA Triton", "HAProxy", "Python", "Fault Injection", "Tail Latency", "Telemetry"],
       footerLink: [
         {
           name: "View GitHub Repo",
@@ -321,50 +339,16 @@ const bigProjects = {
       ]
     },
     {
-      projectName: "GeoPlant Fusion: Multimodal Species Prediction",
-      image: "/assets/images/uiucLOGO.png",
-      subtitle: "Geospatial Multimodal Learning · CS598 Research · Dec 2025 - Jun 2026",
-      featuredSummary: "An **evaluation-driven multimodal learning system** for predicting extremely long-tail plant species using Sentinel-2 imagery, Landsat and bioclimatic time series, environmental covariates, and geographic metadata. **Token-based cross-modal fusion** with spatial 5-fold validation and OOF calibration achieved a **state-of-the-art Sample-F1 of 0.2231** on GeoPlant@PAISS.",
-      descBullets: [
-        "Achieved **SOTA Sample-F1 of 0.22306**, beating the strongest official baseline by **+0.058** and the best public leaderboard reference by **+0.025**.",
-        "Designed a **middle-fusion token architecture** — DINOv3 ConvNeXt Sentinel encoder, Landsat and bioclimatic temporal tokenizers, gated cross-modal attention, and multi-head readout across 11,255 species.",
-        "Engineered a **5-fold spatially-blocked evaluation harness** with Asymmetric Loss for long-tail supervision and out-of-fold decision-rule calibration over top-k, min-k, and threshold."
-      ],
-      stack: ["GeoAI", "PyTorch", "Multimodal Fusion", "Remote Sensing", "SOTA"],
-      footerLink: [
-        {
-          name: "View GitHub Repo",
-          url: "https://github.com/MaojieXu/CS598_GEOAI"
-        }
-      ]
-    },
-    {
-      projectName: "Helper Bob: LLM Infrastructure",
-      image: "/assets/images/helperbobLOGO.svg",
-      subtitle: "LLM Orchestration & Prompt Layer",
-      featuredSummary: "Advanced **Prompt Engineering and Orchestration Layer** designed to eliminate conversational semantic drift in complex multi-step reasoning.",
-      descBullets: [
-        "Published customized LLM inference model weights on HuggingFace Hub.",
-        "Implemented dynamic context compression and multi-step function calling guardrails."
-      ],
-      stack: ["LLM Infrastructure", "HuggingFace", "Python", "Prompt Engineering"],
-      footerLink: [
-        {
-          name: "Open HuggingFace Model",
-          url: "https://huggingface.co/Ian332/Helper_Bob"
-        }
-      ]
-    },
-    {
-      projectName: "Multimodal Sentiment Analysis System (Lite-MSA)",
+      projectName: "Lite-MSA-Stream",
       image: "/assets/images/me.png",
-      subtitle: "Real-time Multimodal AI Pipeline",
-      featuredSummary: "Real-time multimodal sentiment analysis pipeline optimized for **low-latency streaming inference**.",
+      subtitle: "Real-Time Multimodal Inference · Aug 2025 – Dec 2025",
+      featuredSummary: "Built a **CPU-only real-time multimodal inference pipeline** using asynchronous FastAPI/WebSocket ingestion, parallel processing, and optimized speech/text model serving.",
       descBullets: [
-        "Built a **VAD-gated FastAPI/WebSocket** pipeline for live audio-visual streaming inference.",
-        "Applied **Int8 quantization** and entropy-based fusion to maintain sub-**300ms** latency at **85%** multimodal accuracy."
+        "Combined VAD, ASR, HuBERT/Wav2Vec2 acoustic features, DistilRoBERTa-based text inference, and multimodal fusion using asynchronous producer/consumer queues.",
+        "Achieved **<300 ms model input-to-output latency under stress testing** with approximately **85% held-out accuracy** on CPU-only inference.",
+        "Supported alternative ASR deployment paths using **SenseVoiceSmall/FunASR and Faster-Whisper**, including CPU-oriented quantized deployment."
       ],
-      stack: ["Python", "PyTorch", "FastAPI", "WebSocket", "HuBERT"],
+      stack: ["Python", "FastAPI", "WebSockets", "ONNX Runtime", "PyTorch", "ASR", "Multimodal ML"],
       footerLink: [
         {
           name: "View GitHub Repo",
@@ -373,19 +357,56 @@ const bigProjects = {
       ]
     },
     {
-      projectName: "BakeWise: AI Fermentation Assistant",
-      image: "/assets/images/bake wise.png",
-      subtitle: "IoT & Gemini AI Ecosystem",
-      featuredSummary: "A **True AI Fermentation Assistant** built with **Kotlin (MVVM)** and **FastAPI**, pairing real-time IoT tracking with Gemini-based reasoning.",
+      projectName: "GeoPlant Fusion: Multimodal Species Prediction",
+      image: "/assets/images/uiucLOGO.png",
+      subtitle: "GeoAI Research · Dec 2025 – Jun 2026",
+      featuredSummary: "Built a multimodal geospatial learning system over approximately **90K presence-absence surveys, 5M presence-only observations, and 11,255 plant species**.",
       descBullets: [
-        "Architected an IoT tracking app with **Kotlin (MVVM)** and **FastAPI** for guided fermentation workflows.",
-        "Integrated a custom **backward-scheduling algorithm** and Gemini API for real-time sourdough analysis."
+        "Fused Sentinel imagery, Landsat time series, bioclimatic signals, environmental features, and geographic metadata using modality-specific encoders, learned gating, and cross-modal attention.",
+        "Achieved **0.22306 Sample-F1** compared with the **0.16490 official single-modality Landsat baseline**.",
+        "Used **5-fold grid-based spatial validation** to reduce local spatial leakage and evaluated the limitations of incorporating much larger but lower-quality presence-only supervision."
       ],
-      stack: ["Kotlin", "Android MVVM", "FastAPI", "Gemini API"],
+      stack: ["PyTorch", "Multimodal Learning", "DINOv3", "ConvNeXt", "Cross-Modal Attention", "GeoAI"],
+      footerLink: [
+        {
+          name: "View GitHub Repo",
+          url: "https://github.com/MaojieXu/CS598_GEOAI"
+        }
+      ]
+    },
+    {
+      projectName: "BakeWise",
+      image: "/assets/images/bake wise.png",
+      subtitle: "Full-Stack AI / IoT System · Aug 2025 – Dec 2025",
+      featuredSummary: "Built an Android/Kotlin and FastAPI system for **sensor-driven fermentation tracking, backward scheduling, and Gemini-assisted baking analysis**.",
+      descBullets: [
+        "Integrated real-time user/sensor context into Gemini-based analysis while separating model generation from downstream application actions.",
+        "Designed a **sandboxed model-output validation layer** so AI-generated responses were checked before they could trigger application state changes.",
+        "Created AI-assisted development guardrails that constrained Copilot-generated changes to explicit feature scopes and kept generated code synchronized with the active repository and teammate work."
+      ],
+      stack: ["Kotlin", "Android MVVM", "FastAPI", "Gemini API", "AI Guardrails", "IoT"],
       footerLink: [
         {
           name: "View GitHub Repo",
           url: "https://github.com/IanJ332/BakeWise"
+        }
+      ]
+    },
+    {
+      projectName: "Agentic Awesome Skills",
+      image: "/assets/images/me.png",
+      subtitle: "Core Open-Source Contributor · Developer Tooling",
+      featuredSummary: "Contributed developer tooling and automated validation infrastructure for a large open-source ecosystem of reusable AI-coding-assistant skills.",
+      descBullets: [
+        "Built selective-install and contributor-validation tooling across **Node.js, TypeScript, and Python**.",
+        "Automated metadata/catalog validation, content-quality checks, **risk/hazard tagging**, and GitHub Actions workflows.",
+        "Authored backend and NoSQL guidance covering Cassandra/DynamoDB data modeling and distributed storage tradeoffs."
+      ],
+      stack: ["TypeScript", "Node.js", "Python", "GitHub Actions", "Developer Tooling", "Open Source"],
+      footerLink: [
+        {
+          name: "View GitHub Repo",
+          url: "https://github.com/sickn33/agentic-awesome-skills"
         }
       ]
     }
@@ -394,8 +415,8 @@ const bigProjects = {
     {
       projectName: "Airbnb Market Intelligence Engine",
       image: "/assets/images/me.png",
-      description: "Lambda-style hot/cold data platform over a 1.4 GB, 20M+ row Airbnb corpus. Combines MongoDB vector search for low-latency semantic retrieval with BigQuery for full-history analytics, orchestrated through a schema-grounded NVIDIA NIM query plane and deterministic execution harness.",
-      stack: ["Data Engineering", "MongoDB", "BigQuery", "NVIDIA NIM", "Python"],
+      description: "Built a Python data pipeline over approximately **1.4 GB / 20M+ rows** across four U.S. markets using MongoDB for operational access and BigQuery for analytical workloads. Added a natural-language analytical routing layer using NVIDIA NIM / Llama 3.1 8B to select between MongoDB aggregation and BigQuery SQL paths.",
+      stack: ["Data Engineering"],
       footerLink: [
         {
           name: "View GitHub Repo",
@@ -404,10 +425,10 @@ const bigProjects = {
       ]
     },
     {
-      projectName: "Sign Language Recognition",
+      projectName: "Sign Language Sentence Recognition",
       image: "/assets/images/how2signlogo.png",
-      description: "Automated hyperparameter tuning for a MobileNetV2 + CNN-LSTM backbone via Bayesian Optimization, achieving 98.4% accuracy.",
-      stack: ["Python", "TensorFlow", "Optuna", "CNN-LSTM"],
+      description: "Built TensorFlow/Keras sign-language recognition models on **How2Sign**, progressing from keypoint-LSTM baselines to MobileNetV2 + CNN-LSTM transfer learning with Optuna/Bayesian hyperparameter optimization; recorded **98.4% test-set aggregate accuracy**.",
+      stack: ["Deep Learning"],
       footerLink: [
         {
           name: "View GitHub Repo",
@@ -418,8 +439,8 @@ const bigProjects = {
     {
       projectName: "MAD: Majority Error Debate",
       image: "/assets/images/uiucLOGO.png",
-      description: "A novel critic-actor multi-agent architecture countering majority agent hallucination positions in complex reasoning benchmarks.",
-      stack: ["LLM Research", "Multi-Agent Debate", "Python"],
+      description: "Studied failure modes where multiple LLM agents converge on the same incorrect reasoning. Built role-specialized agents, critic-guided debate, confidence-aware scoring, and iterative revision over a targeted **225-question GSM8K majority-error benchmark**.",
+      stack: ["Multi-Agent Systems"],
       footerLink: [
         {
           name: "View GitHub Repo",
@@ -432,14 +453,26 @@ const bigProjects = {
       ]
     },
     {
-      projectName: "Liquidity: Financial Bank Platform",
+      projectName: "Liquidity: Distributed Banking System",
       image: "/assets/images/me.png",
-      description: "High-concurrency financial platform built with Next.js & Supabase, guaranteeing atomic ACID transactions and live updates.",
-      stack: ["Next.js", "Supabase", "PostgreSQL", "Realtime"],
+      description: "Built backend components for a **Cassandra-backed distributed banking simulation**, using pessimistic locking and concurrency control around balance-changing operations to preserve consistency during concurrent financial transactions.",
+      stack: ["Distributed Systems"],
       footerLink: [
         {
           name: "View GitHub Repo",
           url: "https://github.com/ehcaw/Liquidity"
+        }
+      ]
+    },
+    {
+      projectName: "Helper Bob",
+      image: "/assets/images/helperbobLOGO.svg",
+      description: "Fine-tuned a **LLaMA-3-8B** code-oriented model using LoRA, low-bit quantization, and SFTTrainer, with model artifacts published through Hugging Face.",
+      stack: ["LLM Fine-Tuning"],
+      footerLink: [
+        {
+          name: "Open HuggingFace Model",
+          url: "https://huggingface.co/Ian332/Helper_Bob"
         }
       ]
     }
@@ -465,7 +498,7 @@ const blogSection = {
 
 const contactInfo = {
   title: emoji("Get in Touch ☎️"),
-  subtitle: "Open for machine learning engineering, backend systems, and research opportunities.",
+  subtitle: "Open to **backend systems, full-stack/product engineering, ML infrastructure, AI infrastructure, and applied research opportunities**.",
   email_address: "jiangjs03@gmail.com"
 };
 

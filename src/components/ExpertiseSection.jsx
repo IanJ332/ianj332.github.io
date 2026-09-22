@@ -8,10 +8,10 @@ const EASE = [0.16, 1, 0.3, 1];
 const VIEWPORT = { once: true, margin: '-60px' };
 
 const categoryConfig = {
-    'AI Systems & Infrastructure': { icon: Cpu, accent: '#6366f1' },
-    'Backend & Cloud Architecture': { icon: Server, accent: '#0891b2' },
-    'Data Engineering & Storage': { icon: Database, accent: '#059669' },
-    'Frontend & Interactive 3D': { icon: Layout, accent: '#d97706' },
+    'Backend & Distributed Systems': { icon: Server, accent: '#0891b2' },
+    'ML & AI Infrastructure': { icon: Cpu, accent: '#6366f1' },
+    'Full Stack & Product': { icon: Layout, accent: '#d97706' },
+    'Cloud, Data & Reliability': { icon: Database, accent: '#059669' },
 };
 
 const FALLBACK = { icon: Cpu, accent: '#6366f1' };
@@ -52,15 +52,17 @@ const ExpertiseSection = () => (
                     </div>
                 </motion.div>
 
-                <motion.p
-                    className="text-body text-[var(--text-dim)] max-w-lg mb-10"
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={VIEWPORT}
-                    transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-                >
-                    {skillsSection.introText}
-                </motion.p>
+                {skillsSection.introText && (
+                    <motion.p
+                        className="text-body text-[var(--text-dim)] max-w-lg mb-10"
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={VIEWPORT}
+                        transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
+                    >
+                        {skillsSection.introText}
+                    </motion.p>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {skillsSection.softwareSkills.map((group, index) => {
@@ -102,9 +104,11 @@ const ExpertiseSection = () => (
                                         </h3>
                                     </div>
 
-                                    <p className="text-body text-[12px] text-[var(--text-faint)] mb-4 leading-[1.6] border-b border-[var(--border-dim)] pb-4">
-                                        {group.description}
-                                    </p>
+                                    {group.description && (
+                                        <p className="text-body text-[12px] text-[var(--text-faint)] mb-4 leading-[1.6] border-b border-[var(--border-dim)] pb-4">
+                                            {group.description}
+                                        </p>
+                                    )}
 
                                     <div className="flex flex-wrap gap-1.5">
                                         {group.skills.map((skill, i) => {

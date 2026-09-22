@@ -276,7 +276,7 @@ const TerminalRow = ({ prompt, children }) => (
     </div>
 );
 
-const TerminalIdentityPanel = ({ stars }) => (
+const TerminalIdentityPanel = () => (
     <TiltCard className="terminal-window max-w-sm w-full" max={6}>
         <div className="terminal-header">
             <div className="flex gap-2">
@@ -291,27 +291,11 @@ const TerminalIdentityPanel = ({ stars }) => (
         </div>
 
         <div className="p-5 space-y-3.5">
-            <TerminalRow prompt="iam">Software Engineer / ML Engineer</TerminalRow>
-            <TerminalRow prompt="iam focus">GAN · LLM infra · RAG · multimodal · AI guardrails</TerminalRow>
-            <TerminalRow prompt="iam current">UIUC AI Alignment Lab</TerminalRow>
-            <TerminalRow prompt="iam github contributor">
-                {stars && stars !== 'GitHub stars unavailable' ? (
-                    <a
-                        href={socialMediaLinks.agenticSkillsRepo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-code text-[11px] px-2 py-0.5 rounded-full text-amber-600 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 hover:border-amber-500/60 transition-colors cursor-pointer"
-                    >
-                        ★ {stars} stars
-                    </a>
-                ) : (
-                    <span className="text-[var(--text-faint)] italic text-code text-[11px]">
-                        {stars || 'Loading…'}
-                    </span>
-                )}
-            </TerminalRow>
-            <TerminalRow prompt="iam practice">development · deployment · optimization</TerminalRow>
-            <TerminalRow prompt="iam stack">Python · Java · JavaScript · and more</TerminalRow>
+            <TerminalRow prompt="iam">Software Engineer · Backend / Full Stack / ML Infrastructure</TerminalRow>
+            <TerminalRow prompt="iam current">Paddock SWE Intern · Alawini Lab Graduate RA</TerminalRow>
+            <TerminalRow prompt="iam focus">Distributed systems · concurrency · retrieval · inference reliability</TerminalRow>
+            <TerminalRow prompt="iam impact">2.1s → 6–11ms RPC · 99.7% network-egress reduction</TerminalRow>
+            <TerminalRow prompt="iam stack">Python · Java · SQL · TypeScript · Dart</TerminalRow>
         </div>
     </TiltCard>
 );
@@ -319,7 +303,7 @@ const TerminalIdentityPanel = ({ stars }) => (
 /* ═══════════════════════════════════════════════════════════
    01 — HERO
    ═══════════════════════════════════════════════════════════ */
-const HeroSection = ({ stars }) => {
+const HeroSection = () => {
     /* Backdrop parallax: the watermark scrolls at ~80% of page speed and
        dissolves before the next section arrives, which separates it from the
        foreground panels as real depth. Scroll-linked style values, not
@@ -366,11 +350,11 @@ const HeroSection = ({ stars }) => {
                         </div>
 
                         <h2 className="text-display text-[length:var(--fs-h1)] text-[var(--text-main)] mb-4">
-                            Software Engineer
+                            {greeting.title}
                         </h2>
 
                         <p className="text-body text-[var(--text-dim)] mb-7 max-w-sm">
-                            {formatText("Building **data-intensive backend systems, distributed services, and applied ML infrastructure**.")}
+                            {formatText(greeting.subTitle)}
                         </p>
 
                         <div className="flex flex-wrap items-center gap-3">
@@ -415,7 +399,7 @@ const HeroSection = ({ stars }) => {
                         default: { type: 'spring', stiffness: 110, damping: 17, mass: 0.9, delay: 0.32 },
                     }}
                 >
-                    <TerminalIdentityPanel stars={stars} />
+                    <TerminalIdentityPanel />
                 </motion.div>
             </div>
 
@@ -516,7 +500,7 @@ const ExperienceSection = () => (
 /* ═══════════════════════════════════════════════════════════
    04 — SELECTED WORKS
    ═══════════════════════════════════════════════════════════ */
-const ProjectsSection = ({ stars }) => (
+const ProjectsSection = () => (
     <section id="projects" className="py-24 md:py-36 relative">
         <div className="container mx-auto px-6 md:px-12">
             <div className="max-w-2xl lg:max-w-[58%]">
@@ -524,7 +508,6 @@ const ProjectsSection = ({ stars }) => (
 
                 <div className="space-y-5 mb-14">
                     {bigProjects.featuredProjects.map((project, i) => {
-                        const isAgenticSkills = project.projectName === 'Agentic Awesome Skills';
                         const initial = project.projectName
                             ? project.projectName.charAt(0).toUpperCase()
                             : 'P';
@@ -547,17 +530,26 @@ const ProjectsSection = ({ stars }) => (
                                                 {project.subtitle}
                                             </span>
                                         )}
-                                        {isAgenticSkills && stars && stars !== 'GitHub stars unavailable' && (
-                                            <span className="inline-flex items-center gap-1 mt-1 text-code text-[10px] px-2 py-0.5 rounded-full text-amber-600 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25">
-                                                ★ {stars} stars
-                                            </span>
-                                        )}
                                     </div>
                                 </div>
 
                                 <p className="text-body text-[13.5px] text-[var(--text-dim)] mb-5">
                                     {formatText(project.featuredSummary)}
                                 </p>
+
+                                {project.descBullets && (
+                                    <ul className="space-y-2.5 mb-5">
+                                        {project.descBullets.map((bullet, bi) => (
+                                            <li
+                                                key={bi}
+                                                className="text-body text-[13.5px] text-[var(--text-dim)] flex gap-2.5 items-start"
+                                            >
+                                                <span className="mt-[0.6em] w-1 h-1 rounded-full bg-[var(--text-accent)] shrink-0" />
+                                                <span>{formatText(bullet)}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
 
                                 <div className="flex flex-wrap gap-1.5 mb-5">
                                     {project.stack.map((tech, ti) => (
@@ -602,7 +594,7 @@ const ProjectsSection = ({ stars }) => (
                                         {project.projectName}
                                     </h4>
                                     <p className="text-body text-[12.5px] text-[var(--text-dim)] mb-4">
-                                        {project.description}
+                                        {formatText(project.description)}
                                     </p>
                                 </div>
                                 <div className="flex justify-between items-center gap-3 pt-3 border-t border-[var(--border-dim)]">
@@ -658,6 +650,9 @@ const AcademicSection = () => (
                                             <p className="text-code text-[11px] uppercase tracking-[0.14em] text-[var(--text-accent)] mt-0.5">
                                                 {school.subHeader}
                                             </p>
+                                            <p className="text-code text-[10px] text-[var(--text-faint)] mt-1">
+                                                {school.location}
+                                            </p>
                                         </div>
                                     </div>
                                     <span className="meta-pill hidden sm:inline-flex">{school.duration}</span>
@@ -670,7 +665,7 @@ const AcademicSection = () => (
                                             className="text-body text-[13.5px] text-[var(--text-dim)] flex items-start gap-2.5"
                                         >
                                             <span className="mt-[0.6em] w-1 h-1 rounded-full bg-[var(--text-accent)] shrink-0" />
-                                            {bullet}
+                                            {formatText(bullet)}
                                         </p>
                                     ))}
                                 </div>
@@ -701,6 +696,9 @@ const Footer = () => (
                         <h2 className="text-display text-[length:var(--fs-h2)] text-[var(--text-main)] mt-3 mb-3">
                             Let's build something.
                         </h2>
+                        <p className="text-body text-[13.5px] text-[var(--text-dim)] mb-4 max-w-lg">
+                            {formatText(contactInfo.subtitle)}
+                        </p>
                         <a
                             href={`mailto:${contactInfo.email_address}`}
                             className="link-underline text-code text-[15px] cursor-pointer"
@@ -743,16 +741,6 @@ const Footer = () => (
 const App = () => {
     const { theme, toggleTheme } = useTheme();
     const { currentSection } = useScrollSection();
-    const [stars, setStars] = useState(null);
-
-    useEffect(() => {
-        fetch('/stars.json')
-            .then((res) => res.json())
-            .then((data) => {
-                if (data.message) setStars(data.message);
-            })
-            .catch(() => setStars('GitHub stars unavailable'));
-    }, []);
 
     return (
         <div className="min-h-svh relative noise-overlay">
@@ -771,10 +759,10 @@ const App = () => {
                 no opacity / filter / isolation of its own — any of those would
                 turn it into a backdrop root and blank out every glass panel. */}
             <main className="relative z-10">
-                <HeroSection stars={stars} />
+                <HeroSection />
                 <ExperienceSection />
                 <ExpertiseSection />
-                <ProjectsSection stars={stars} />
+                <ProjectsSection />
                 <AcademicSection />
                 <Footer />
             </main>
