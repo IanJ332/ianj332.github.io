@@ -296,9 +296,11 @@ const workExperiences = {
 // ── FEATURED ENTRY TEMPLATE (featuredProjects[] — large cards) ───────────────
 //   {
 //     projectName: "Name: Descriptive Subtitle",
+//     id: "project-anchor",                // optional shareable link
 //     image: "/assets/images/xLOGO.png",   // defaults to me.png when unbranded
 //     subtitle: "Domain · Affiliation · Mon YYYY - Mon YYYY", // line under title;
 //                                          // the only place dates are shown here
+//     eventLink: { name: "Event name", url: "https://..." }, // optional
 //     featuredSummary: "One paragraph. **Bold** the architecture and the result.",
 //     descBullets: [ ... ],                // rendered beneath the summary
 //     stack: ["Tag", "Tag"],               // rendered as chips
@@ -320,6 +322,32 @@ const bigProjects = {
   title: "Selected Works & Agentic Projects",
   subtitle: "SOFTWARE ENGINEERING & AI RESEARCH",
   featuredProjects: [
+    {
+      id: "memo",
+      projectName: "Memo — Protecting AI Agents from Dangerous Memories",
+      image: "/assets/images/uiucLOGO.png",
+      subtitle: "Research Prototype · Sep 2026 – Dec 2026",
+      eventLink: {
+        name: "Open-Source AI Security Hackathon · NDSS SafeOSE ’27",
+        url: "https://safe-ose.github.io/hackathons.html"
+      },
+      featuredSummary: "AI agents remember information to help them work. But when memories are outdated or manipulated, an agent could expose sensitive data or act without permission. **Memo adds a security layer that checks what agents remember and what they are allowed to do.**",
+      descBullets: [
+        "Studied open-source memory systems including **Mem0, Hindsight, OpenViking, and Honcho** to understand how agent memory and permissions can fall out of sync.",
+        "Built and evaluated safeguards against **manipulated memories, unauthorized actions, and sensitive data exposure**."
+      ],
+      stack: ["AI Agent Security", "Python", "SQLite", "NLIP"],
+      footerLink: [
+        {
+          name: "Read Research Report",
+          url: "https://github.com/IanJ332/Memo/blob/v4.0.0/paper/v4/MEMO_V4_Full_Research_Report.pdf"
+        },
+        {
+          name: "View GitHub Repo",
+          url: "https://github.com/IanJ332/Memo"
+        }
+      ]
+    },
     {
       projectName: "GrayPulse: Robust Control-Plane Mitigation of Gray Failures in Distributed Inference",
       image: "/assets/images/uiucLOGO.png",

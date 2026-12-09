@@ -513,7 +513,7 @@ const ProjectsSection = () => (
                             : 'P';
 
                         return (
-                            <RevealCard key={i} index={i} className="glass-panel p-6 md:p-8">
+                            <RevealCard key={i} id={project.id} index={i} className="glass-panel p-6 md:p-8">
                                 <div className="flex items-center gap-3.5 mb-4">
                                     <LogoContainer
                                         src={project.image}
@@ -529,6 +529,16 @@ const ProjectsSection = () => (
                                             <span className="block text-code text-[11px] leading-relaxed text-[var(--text-faint)]">
                                                 {project.subtitle}
                                             </span>
+                                        )}
+                                        {project.eventLink && (
+                                            <a
+                                                href={project.eventLink.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="block text-code text-[11px] leading-relaxed text-[var(--text-accent)] hover:text-[var(--text-main)] transition-colors"
+                                            >
+                                                {project.eventLink.name} ↗
+                                            </a>
                                         )}
                                     </div>
                                 </div>
@@ -741,6 +751,14 @@ const Footer = () => (
 const App = () => {
     const { theme, toggleTheme } = useTheme();
     const { currentSection } = useScrollSection();
+
+    useEffect(() => {
+        if (window.location.hash === '#memo') {
+            requestAnimationFrame(() => {
+                document.getElementById('memo')?.scrollIntoView({ behavior: 'instant' });
+            });
+        }
+    }, []);
 
     return (
         <div className="min-h-svh relative noise-overlay">
